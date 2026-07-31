@@ -80,3 +80,34 @@ test("ships accessible project imagery and portfolio metadata", async () => {
   await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
   await assert.rejects(access(new URL("../node_modules/react-loading-skeleton", root)));
 });
+
+test("renders the ransomware collaboration spotlight and inquiry path", async () => {
+  const response = await render();
+  const html = (await response.text()).replaceAll("<!-- -->", "");
+
+  assert.match(html, /href="#collaboration"/i);
+  assert.match(html, /id="collaboration"/i);
+  assert.match(html, /Ransomware Detection Platform/i);
+  assert.match(html, /Static PE-file scanning/i);
+  assert.match(html, /Real-time behavioral monitoring/i);
+  assert.match(html, /Dashboard analytics/i);
+  assert.match(html, /Quarantine and restore/i);
+  assert.match(html, /Co-developed by Yuan Yuan and/i);
+  assert.match(html, /SIM WENG JIN/i);
+  assert.match(html, /AI Agent Engineer/i);
+  assert.match(
+    html,
+    /href="https:\/\/github\.com\/AI-Computer-Vision\/ransomware_detection"/i,
+  );
+  assert.match(html, /href="https:\/\/github\.com\/Gozilasim"/i);
+  assert.match(
+    html,
+    /href="mailto:yuanyuanitsolution@gmail\.com\?subject=AI%20project%20inquiry"/i,
+  );
+  assert.match(
+    html,
+    /alt="Ransomware detection monitoring interface showing behavior guard controls and session metrics"/i,
+  );
+
+  await access(new URL("../public/ransomware-monitoring.png", import.meta.url));
+});

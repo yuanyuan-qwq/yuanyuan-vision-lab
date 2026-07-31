@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
   const description =
-    "Yuan Yuan builds practical computer-vision and machine-learning systems across precision agriculture, predictive maintenance, and image enhancement.";
+    "Yuan Yuan builds practical computer-vision and machine-learning systems and welcomes AI outsourcing and collaboration projects.";
 
   return {
     metadataBase: new URL(origin),
@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: new URL("/og.png", origin).toString(),
           width: 1536,
           height: 1024,
-          alt: "Yuan Yuan — ML and computer vision builder",
+          alt: "Yuan Yuan — ML, computer vision, and AI collaboration portfolio",
         },
       ],
     },

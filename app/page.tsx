@@ -1,6 +1,11 @@
 import Image from "next/image";
 
 const githubProfile = "https://github.com/yuanyuan-qwq";
+const ransomwareRepository =
+  "https://github.com/AI-Computer-Vision/ransomware_detection";
+const collaboratorProfile = "https://github.com/Gozilasim";
+const inquiryLink =
+  "mailto:yuanyuanitsolution@gmail.com?subject=AI%20project%20inquiry";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
@@ -16,6 +21,7 @@ export default function Home() {
           </a>
           <div className="nav-links">
             <a href="#work">Work</a>
+            <a href="#collaboration">Collaborate</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href={githubProfile} target="_blank" rel="noreferrer">
@@ -270,6 +276,106 @@ export default function Home() {
         </div>
       </section>
 
+      <section
+        className="collaboration section"
+        id="collaboration"
+        aria-labelledby="collaboration-title"
+      >
+        <div className="shell">
+          <header className="section-heading">
+            <div>
+              <p className="eyebrow">Collaboration spotlight / 04</p>
+              <h2 id="collaboration-title">
+                AI security, built as an end-to-end system.
+              </h2>
+            </div>
+            <p>
+              A joint project connecting machine-learning inference with a
+              usable monitoring, response, and recovery workflow.
+            </p>
+          </header>
+
+          <article className="collaboration-case">
+            <div className="collaboration-visual">
+              <div className="visual-label">04 / Ransomware detection</div>
+              <Image
+                src="/ransomware-monitoring.png"
+                alt="Ransomware detection monitoring interface showing behavior guard controls and session metrics"
+                width="1440"
+                height="1000"
+                loading="lazy"
+                unoptimized
+              />
+              <span className="image-note">
+                Interface preview · representative session data
+              </span>
+            </div>
+
+            <div className="collaboration-copy">
+              <p className="eyebrow">Joint project</p>
+              <h3>Ransomware Detection Platform</h3>
+              <p className="project-lede">
+                A three-part demo platform that brings file scanning, live
+                behavior analysis, operational analytics, and response tools
+                into one practical security workflow.
+              </p>
+
+              <div
+                className="capability-grid"
+                aria-label="Ransomware platform capabilities"
+              >
+                <div>
+                  <h4>Static PE-file scanning</h4>
+                  <p>Inspect supported executables and DLLs with exported scan models.</p>
+                </div>
+                <div>
+                  <h4>Real-time behavioral monitoring</h4>
+                  <p>Aggregate filesystem activity and surface model-based risk predictions.</p>
+                </div>
+                <div>
+                  <h4>Dashboard analytics</h4>
+                  <p>Review monitoring sessions, trends, verdicts, and suspicious windows.</p>
+                </div>
+                <div>
+                  <h4>Quarantine and restore</h4>
+                  <p>Move suspicious files into protected storage and recover them when needed.</p>
+                </div>
+              </div>
+
+              <ul className="tech-list collaboration-stack" aria-label="Project technologies">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Vite</li>
+                <li>Tailwind</li>
+                <li>FastAPI</li>
+                <li>Python</li>
+                <li>SQLite</li>
+                <li>Docker</li>
+                <li>Jupyter</li>
+                <li>Machine Learning</li>
+              </ul>
+
+              <div className="collaboration-credit">
+                <span>Co-developed by Yuan Yuan and</span>
+                <a href={collaboratorProfile} target="_blank" rel="noreferrer">
+                  <strong>SIM WENG JIN</strong>
+                  <small>AI Agent Engineer</small>
+                </a>
+              </div>
+
+              <div className="project-links">
+                <a href={ransomwareRepository} target="_blank" rel="noreferrer">
+                  View repository <Arrow />
+                </a>
+                <a href={collaboratorProfile} target="_blank" rel="noreferrer">
+                  Collaborator profile <Arrow />
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="about section" id="about" aria-labelledby="about-title">
         <div className="shell about-grid">
           <div>
@@ -328,17 +434,28 @@ export default function Home() {
 
       <section className="cta">
         <div className="shell cta-inner">
-          <p className="eyebrow light">Continue exploring</p>
-          <h2>See what I’m building next.</h2>
-          <a
-            className="button button-primary"
-            href={githubProfile}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Visit Yuan Yuan on GitHub"
-          >
-            Visit my GitHub <Arrow />
-          </a>
+          <div className="cta-copy">
+            <p className="eyebrow light">Open to AI outsourcing &amp; collaboration</p>
+            <h2>Have an AI project worth building?</h2>
+            <p>
+              I welcome practical AI, computer-vision, automation, and agent
+              projects—from focused prototypes to end-to-end systems.
+            </p>
+          </div>
+          <div className="cta-actions">
+            <a className="button button-primary" href={inquiryLink}>
+              Email Yuan Yuan <Arrow />
+            </a>
+            <a
+              className="button button-ghost"
+              href={githubProfile}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Yuan Yuan on GitHub"
+            >
+              Visit my GitHub <Arrow />
+            </a>
+          </div>
         </div>
       </section>
 
