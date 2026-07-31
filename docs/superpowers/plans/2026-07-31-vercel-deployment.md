@@ -4,7 +4,7 @@
 
 **Goal:** Deploy Yuan Yuan Vision Lab publicly to Vercel under `yuanyuan-qwq/yuan-yuan-vision-lab` without changing its existing OpenAI Sites build.
 
-**Architecture:** Keep the existing vinext and Sites configuration intact. Add one Vercel-specific configuration file that selects Vercel's native Next.js builder and its `next build` command, then link, prebuild, deploy, and verify the public production URL.
+**Architecture:** Keep the existing vinext and Sites configuration intact. Add Vercel-specific configuration that selects Vercel's native Next.js builder and a focused TypeScript project excluding unused Cloudflare-only infrastructure, then link, build, deploy, and verify the public production URL.
 
 **Tech Stack:** Next.js 16.2.6, React 19.2.6, Vercel CLI 58.4.4, Node.js 24.14.0
 
@@ -22,11 +22,13 @@
 
 **Files:**
 - Create: `vercel.json`
+- Create: `tsconfig.vercel.json`
+- Modify: `next.config.ts`
 - Test: inline Node.js configuration assertion
 
 **Interfaces:**
 - Consumes: the existing Next.js application and `next.config.ts`
-- Produces: a Vercel configuration with `framework: "nextjs"` and `buildCommand: "npx next build"`
+- Produces: a Vercel configuration with `framework: "nextjs"` and `buildCommand: "npx next build"`, plus a Vercel-only TypeScript boundary
 
 - [ ] **Step 1: Run the configuration assertion before the file exists**
 
@@ -75,7 +77,6 @@ git commit -m "chore: configure Vercel deployment"
 
 **Files:**
 - Create locally: `.vercel/project.json` through the Vercel CLI; this path is already ignored by Git
-- Verify: `.vercel/output/**` through the Vercel CLI; this path remains local deployment output
 - Record locally: `.vercel/production-url.txt`; this path is already ignored by Git
 
 **Interfaces:**
@@ -93,23 +94,24 @@ Expected: `yuanyuan-qwq`.
 - [ ] **Step 2: Link the local project non-interactively**
 
 ```powershell
-npx --yes vercel@58.4.4 link --yes --scope yuanyuan-qwq --project yuan-yuan-vision-lab
+npx --yes vercel@58.4.4 link --yes --project yuan-yuan-vision-lab
 ```
 
-Expected: the workspace is linked to `yuanyuan-qwq/yuan-yuan-vision-lab`.
+Expected: the workspace is linked to the `yuan-yuan-vision-lab` project in the authenticated personal account.
 
-- [ ] **Step 3: Build the production artifact using Vercel**
+- [ ] **Step 3: Build with native Next.js under Vercel conditions**
 
 ```powershell
-npx --yes vercel@58.4.4 build --prod
+$env:VERCEL = '1'
+npx next build
 ```
 
-Expected: Vercel reports a successful production build and writes `.vercel/output`.
+Expected: Next.js reports a successful production build using `tsconfig.vercel.json`.
 
-- [ ] **Step 4: Deploy the exact prebuilt artifact to production**
+- [ ] **Step 4: Deploy the verified source to Vercel production**
 
 ```powershell
-$productionUrl = (npx --yes vercel@58.4.4 deploy --prebuilt --prod --yes | Select-Object -Last 1).Trim()
+$productionUrl = (npx --yes vercel@58.4.4 deploy --prod --yes | Select-Object -Last 1).Trim()
 Set-Content -LiteralPath '.vercel/production-url.txt' -Value $productionUrl
 $productionUrl
 ```
