@@ -25,69 +25,55 @@ async function render() {
   );
 }
 
-test("renders the complete recruiter portfolio", async () => {
+test("renders the complete technical AI lab portfolio", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = (await response.text()).replaceAll("<!-- -->", "");
-  assert.match(html, /<title>Yuan Yuan \| ML &amp; Computer Vision Portfolio<\/title>/i);
-  assert.match(html, /I build practical/i);
-  assert.match(
-    html,
-    />computer-vision<\/span> and machine-learning systems\./i,
-  );
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(html, /<title>Lum Fu Yuan \(Yuan Yuan\) \| AI &amp; Computer Vision Engineer<\/title>/i);
+  assert.match(html, /Yuan Yuan Vision Lab/i);
+  assert.match(text, /I turn intelligent models into working systems\./i);
+  assert.match(html, /Lum Fu Yuan \(Yuan Yuan\)/i);
   assert.match(html, /Kuala Lumpur, Malaysia/i);
-  assert.match(html, /35[\s\S]*Public repositories/i);
-  assert.match(html, /id="work"/i);
-  assert.match(html, /id="about"/i);
-  assert.match(html, /id="skills"/i);
-  assert.match(html, /TomaTrac/i);
-  assert.match(html, /Engine Health Prediction/i);
-  assert.match(html, /VisionClear/i);
-  assert.match(html, /19,535/i);
-  assert.match(html, /66\.65%/i);
-  assert.match(html, /83\.41%/i);
-  assert.match(html, /76\.18%/i);
-  assert.match(html, /href="https:\/\/github\.com\/yuanyuan-qwq"/i);
-  assert.match(html, /href="https:\/\/youtu\.be\/_SMn4LhpHGw/i);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
+
+  for (const anchor of [
+    "work",
+    "collaboration",
+    "experience",
+    "education",
+    "about",
+    "skills",
+    "contact",
+  ]) {
+    assert.match(html, new RegExp(`id="${anchor}"`, "i"));
+  }
+
+  for (const project of [
+    "Ransomware Detection Platform",
+    "SMARTSTOCK",
+    "TomaTrac",
+    "VisionClear",
+    "Engine Health Prediction",
+    "Time Management Flutter Application",
+  ]) {
+    assert.match(html, new RegExp(project, "i"));
+  }
+
+  assert.match(html, /iFAST/i);
+  assert.match(html, /IT Specialist/i);
+  assert.match(html, /Settlement technology/i);
+  assert.match(html, /Panda Eco/i);
+  assert.match(html, /AI Solution Provider/i);
+  assert.match(html, /Universiti Teknikal Malaysia Melaka|UTeM/i);
+  assert.match(html, /Computer Science \(Artificial Intelligence\)/i);
+  assert.match(html, /3\.75\s*\/\s*4\.00/i);
 });
 
-test("ships accessible project imagery and portfolio metadata", async () => {
+test("renders verified collaboration, professional links, and inquiry details", async () => {
   const html = await (await render()).text();
-  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 
-  assert.match(html, /alt="TomaTrac mobile application screens"/i);
-  assert.match(html, /alt="Hazy road scene before enhancement"/i);
-  assert.match(html, /alt="Road scene after VisionClear enhancement"/i);
-  assert.match(html, /aria-label="Primary navigation"/i);
-  assert.match(html, /aria-label="Visit Yuan Yuan on GitHub"/i);
-  assert.match(layout, /openGraph/i);
-  assert.match(layout, /twitter/i);
-  assert.match(layout, /\/og\.png/i);
-  assert.match(css, /:focus-visible/i);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/i);
-
-  await Promise.all([
-    access(new URL("../public/tomatrac-ui.png", import.meta.url)),
-    access(new URL("../public/visionclear-before.png", import.meta.url)),
-    access(new URL("../public/visionclear-after.png", import.meta.url)),
-    access(new URL("../public/og.png", import.meta.url)),
-  ]);
-
-  await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
-  await assert.rejects(access(new URL("../node_modules/react-loading-skeleton", root)));
-});
-
-test("renders the ransomware collaboration spotlight and inquiry path", async () => {
-  const response = await render();
-  const html = (await response.text()).replaceAll("<!-- -->", "");
-
-  assert.match(html, /href="#collaboration"/i);
-  assert.match(html, /id="collaboration"/i);
-  assert.match(html, /Ransomware Detection Platform/i);
   assert.match(html, /Static PE-file scanning/i);
   assert.match(html, /Real-time behavioral monitoring/i);
   assert.match(html, /Dashboard analytics/i);
@@ -95,19 +81,55 @@ test("renders the ransomware collaboration spotlight and inquiry path", async ()
   assert.match(html, /Co-developed by Yuan Yuan and/i);
   assert.match(html, /SIM WENG JIN/i);
   assert.match(html, /AI Agent Engineer/i);
-  assert.match(
-    html,
-    /href="https:\/\/github\.com\/AI-Computer-Vision\/ransomware_detection"/i,
-  );
+  assert.match(html, /href="https:\/\/github\.com\/AI-Computer-Vision\/ransomware_detection"/i);
   assert.match(html, /href="https:\/\/github\.com\/Gozilasim"/i);
-  assert.match(
-    html,
-    /href="mailto:yuanyuanitsolution@gmail\.com\?subject=AI%20project%20inquiry"/i,
-  );
-  assert.match(
-    html,
-    /alt="Ransomware detection monitoring interface showing behavior guard controls and session metrics"/i,
-  );
+  assert.match(html, /href="mailto:yuanyuanitsolution@gmail\.com/i);
+  assert.match(html, /yuanyuanitsolution@gmail\.com/i);
+  assert.match(html, /\+60 11-7515 2070/i);
+  assert.match(html, /href="tel:\+601175152070"/i);
+  assert.match(html, /href="https:\/\/wa\.me\/601175152070"/i);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/lum-fu-yuan-328578170"/i);
+  assert.match(html, /href="https:\/\/github\.com\/yuanyuan-qwq"/i);
+});
 
-  await access(new URL("../public/ransomware-monitoring.png", import.meta.url));
+test("ships accessible local imagery, metadata, and interaction affordances", async () => {
+  const html = await (await render()).text();
+  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+
+  assert.match(html, /alt="Ransomware detection monitoring interface/i);
+  assert.match(html, /alt="TomaTrac mobile application screens"/i);
+  assert.match(html, /alt="Hazy road scene before enhancement"/i);
+  assert.match(html, /alt="Road scene after VisionClear enhancement"/i);
+  assert.match(html, /alt="Lum Fu Yuan \(Yuan Yuan\)/i);
+  assert.match(html, /aria-label="Primary navigation"/i);
+  assert.match(html, /aria-label="Open navigation menu"/i);
+  assert.match(layout, /openGraph/i);
+  assert.match(layout, /twitter/i);
+  assert.match(layout, /\/og\.png/i);
+  assert.match(css, /:focus-visible/i);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/i);
+  assert.match(css, /@media[^}]*max-width:\s*600px/is);
+
+  await Promise.all([
+    access(new URL("../public/ransomware-monitoring.png", import.meta.url)),
+    access(new URL("../public/tomatrac-ui.png", import.meta.url)),
+    access(new URL("../public/visionclear-before.png", import.meta.url)),
+    access(new URL("../public/visionclear-after.png", import.meta.url)),
+    access(new URL("../public/yuan-yuan-portrait.jpg", import.meta.url)),
+    access(new URL("../public/og.png", import.meta.url)),
+  ]);
+
+  await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
+  await assert.rejects(access(new URL("../node_modules/react-loading-skeleton", root)));
+});
+
+test("does not publish private resume details or representative performance claims", async () => {
+  const html = await (await render()).text();
+
+  assert.doesNotMatch(html, /Resume v4|href="[^"]*resume[^\"]*\.pdf/i);
+  assert.doesNotMatch(html, /\+?60\s*10[-\s]*335[-\s]*2070/i);
+  assert.doesNotMatch(html, /fuyuanlum@gmail\.com/i);
+  assert.doesNotMatch(html, /MODEL:\s*ACTIVE|INFERENCE:\s*42MS|frame\s*0037|status:\s*running/i);
+  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
 });

@@ -1,0 +1,131 @@
+export const links = {
+  github: "https://github.com/yuanyuan-qwq",
+  linkedin: "https://www.linkedin.com/in/lum-fu-yuan-328578170",
+  email: "mailto:yuanyuanitsolution@gmail.com?subject=AI%20project%20inquiry",
+  phone: "tel:+601175152070",
+  whatsapp: "https://wa.me/601175152070",
+  ransomware: "https://github.com/AI-Computer-Vision/ransomware_detection",
+  collaborator: "https://github.com/Gozilasim",
+} as const;
+
+export const navItems = [
+  { label: "Work", href: "#work", target: "work" },
+  { label: "About", href: "#about", target: "about" },
+  { label: "Skills", href: "#skills", target: "skills" },
+  { label: "Experience", href: "#experience", target: "experience" },
+  { label: "Contact", href: "#contact", target: "contact" },
+] as const;
+
+export type Project = {
+  index: string;
+  title: string;
+  category: string;
+  description: string;
+  technologies: readonly string[];
+  repository?: string;
+  demo?: string;
+  visual: "smartstock" | "tomatrac" | "visionclear" | "engine" | "flutter";
+};
+
+export const projects: readonly Project[] = [
+  {
+    index: "02",
+    title: "SMARTSTOCK",
+    category: "Warehouse computer vision",
+    description:
+      "Professional computer-vision work for warehouse stock visibility, combining object detection with practical operational workflows.",
+    technologies: ["YOLOv8", "Python", "Computer Vision", "Automation"],
+    visual: "smartstock",
+  },
+  {
+    index: "03",
+    title: "TomaTrac",
+    category: "Precision agriculture",
+    description:
+      "An AI-enabled mobile concept for tomato disease recognition, growth-stage classification, and plant-care guidance.",
+    technologies: ["CNN", "YOLO", "NLP", "Fuzzy Logic"],
+    repository: "https://github.com/yuanyuan-qwq/TomaTrac",
+    demo: "https://youtu.be/_SMn4LhpHGw?si=aVBkrJA6D6APJMWW",
+    visual: "tomatrac",
+  },
+  {
+    index: "04",
+    title: "VisionClear",
+    category: "Computational image enhancement",
+    description:
+      "A MATLAB dehazing pipeline that improves clarity, contrast, and legibility in outdoor scenes affected by fog and haze.",
+    technologies: ["MATLAB", "Multi-Scale Retinex", "CLAHE", "Image Processing"],
+    repository:
+      "https://github.com/yuanyuan-qwq/VisionClear-Advanced-Techniques-for-Dehazing-and-Enhancing-Images",
+    visual: "visionclear",
+  },
+  {
+    index: "05",
+    title: "Engine Health Prediction",
+    category: "Predictive maintenance",
+    description:
+      "A feedforward neural-network study for identifying engine conditions from operational sensor readings.",
+    technologies: ["R", "Keras", "Neural Networks", "Data Analysis"],
+    repository:
+      "https://github.com/yuanyuan-qwq/ANN-AUTOMOTIVE-VEHICLES-ENGINE-HEALTH-PREDICTION",
+    visual: "engine",
+  },
+  {
+    index: "06",
+    title: "Time Management Flutter Application",
+    category: "Mobile product development",
+    description:
+      "A Flutter productivity application exploring structured planning, prioritisation, and focused day-to-day task management.",
+    technologies: ["Flutter", "Dart", "Mobile UI", "Product Design"],
+    repository: "https://github.com/yuanyuan-qwq/time_management_mobile_app_prod",
+    visual: "flutter",
+  },
+];
+
+export const experience = [
+  {
+    period: "2025 — present",
+    company: "iFAST",
+    role: "Full-stack Developer Intern → IT Specialist",
+    summary:
+      "Progressed from internship into an IT Specialist role supporting Settlement technology. Contribute to reliable enterprise delivery, production support, system enhancements, and cross-team problem solving while keeping operational details confidential.",
+    tags: ["Enterprise development", "Settlement technology", "Production support"],
+  },
+  {
+    period: "2024 — 2025",
+    company: "Panda Eco",
+    role: "AI Solution Provider · Contract",
+    summary:
+      "Applied computer vision to practical business scenarios including warehouse stock detection, customer tracking, and car-park traffic analysis.",
+    tags: ["YOLOv8", "CNN", "Computer vision"],
+  },
+] as const;
+
+export const supportingExperience = [
+  "Programming and computing educator",
+  "Design and digital-content work",
+  "Freelance software and AI projects",
+] as const;
+
+export const skillGroups = [
+  {
+    title: "AI / ML",
+    skills: ["Computer Vision", "YOLO", "CNN", "TensorFlow", "Keras", "Scikit-learn", "Fuzzy Logic", "NLP"],
+  },
+  {
+    title: "Backend / Data",
+    skills: ["Python", "FastAPI", "Java", "SQL", "SQLite", "REST APIs", "Power BI", "Data Analysis"],
+  },
+  {
+    title: "Enterprise Development",
+    skills: ["Full-stack delivery", "Production support", "System enhancement", "Service integration", "Technical documentation"],
+  },
+  {
+    title: "Mobile / Product",
+    skills: ["Flutter", "Dart", "React", "TypeScript", "Vite", "Tailwind CSS", "UI prototyping"],
+  },
+  {
+    title: "Delivery / Infrastructure",
+    skills: ["Git", "Docker", "CI/CD", "Kubernetes", "Jenkins", "Argo CD", "Nginx"],
+  },
+] as const;

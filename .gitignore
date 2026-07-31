@@ -40,3 +40,8 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# local visual QA and development artifacts
+/.codex-qa/
+/.codex-dev.*.log
+/tsconfig.tsbuildinfo

@@ -1,469 +1,358 @@
 import Image from "next/image";
+import { PortfolioNav } from "./portfolio-nav";
+import {
+  experience,
+  links,
+  projects,
+  skillGroups,
+  supportingExperience,
+} from "./portfolio-data";
 
-const githubProfile = "https://github.com/yuanyuan-qwq";
-const ransomwareRepository =
-  "https://github.com/AI-Computer-Vision/ransomware_detection";
-const collaboratorProfile = "https://github.com/Gozilasim";
-const inquiryLink =
-  "mailto:yuanyuanitsolution@gmail.com?subject=AI%20project%20inquiry";
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
+}
 
-const Arrow = () => <span aria-hidden="true">↗</span>;
+function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"] }) {
+  if (visual === "tomatrac") {
+    return (
+      <div className="project-image project-image-tomatrac">
+        <Image
+          src="/tomatrac-ui.png"
+          alt="TomaTrac mobile application screens"
+          width={960}
+          height={540}
+          unoptimized
+        />
+      </div>
+    );
+  }
+
+  if (visual === "visionclear") {
+    return (
+      <div className="visionclear-pair">
+        <figure>
+          <Image
+            src="/visionclear-before.png"
+            alt="Hazy road scene before enhancement"
+            width={640}
+            height={360}
+            unoptimized
+          />
+          <figcaption>Input</figcaption>
+        </figure>
+        <figure>
+          <Image
+            src="/visionclear-after.png"
+            alt="Road scene after VisionClear enhancement"
+            width={640}
+            height={360}
+            unoptimized
+          />
+          <figcaption>Enhanced output</figcaption>
+        </figure>
+      </div>
+    );
+  }
+
+  const labels = {
+    smartstock: ["WAREHOUSE", "DETECT", "VERIFY", "WORKFLOW"],
+    engine: ["SENSOR INPUT", "NEURAL NETWORK", "ENGINE CONDITION"],
+    flutter: ["PLAN", "PRIORITISE", "FOCUS", "REVIEW"],
+  }[visual];
+
+  return (
+    <div className={`type-visual type-visual-${visual}`} aria-hidden="true">
+      <span className="type-visual-kicker">SYSTEM_MAP</span>
+      <strong>{labels[0]}</strong>
+      <div>
+        {labels.slice(1).map((label) => (
+          <span key={label}>{label}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <main>
+    <main id="top">
+      <a className="skip-link" href="#work">Skip to work</a>
       <section className="hero" aria-labelledby="hero-title">
+        <PortfolioNav />
         <div className="hero-grid" aria-hidden="true" />
-        <nav className="nav shell" aria-label="Primary navigation">
-          <a className="wordmark" href="#top" aria-label="Yuan Yuan — home">
-            <span>YY</span>
-            <strong>Yuan Yuan</strong>
-          </a>
-          <div className="nav-links">
-            <a href="#work">Work</a>
-            <a href="#collaboration">Collaborate</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href={githubProfile} target="_blank" rel="noreferrer">
-              GitHub <Arrow />
-            </a>
-          </div>
-        </nav>
-
-        <div className="hero-content shell" id="top">
+        <div className="hero-orbit" aria-hidden="true" />
+        <div className="hero-content shell">
           <div className="hero-copy">
-            <p className="eyebrow light">
-              <span className="status-dot" aria-hidden="true" />
-              ML / Computer Vision Builder
+            <p className="eyebrow hero-eyebrow">
+              <span aria-hidden="true" /> ML · Computer Vision · Automation
             </p>
             <h1 id="hero-title">
-              I build practical{" "}
-              <span>computer-vision</span> and machine-learning systems.
+              I turn <em>intelligent models</em> into working systems.
             </h1>
             <p className="hero-intro">
-              An AI and data builder exploring how intelligent systems can
-              understand images, surface patterns, and solve real-world
-              problems.
+              Lum Fu Yuan (Yuan Yuan) builds practical AI, computer-vision, and
+              enterprise software—from model exploration to reliable product delivery.
             </p>
-            <div className="hero-meta" aria-label="Profile details">
-              <span>Kuala Lumpur, Malaysia</span>
-              <span>Computer Vision · Machine Learning · Automation</span>
-            </div>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">
-                Explore my work <span aria-hidden="true">↓</span>
-              </a>
-              <a
-                className="button button-ghost"
-                href={githubProfile}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Visit Yuan Yuan on GitHub"
-              >
-                View GitHub <Arrow />
-              </a>
+              <a className="button button-primary" href="#work">Explore case studies</a>
+              <a className="button button-secondary" href="#contact">Start a conversation</a>
             </div>
+            <p className="hero-location">Kuala Lumpur, Malaysia · Open to AI collaboration</p>
           </div>
-
-          <div className="vision-console" aria-hidden="true">
-            <div className="console-bar">
-              <span>VISION_PIPELINE.EXE</span>
-              <span>● ● ●</span>
-            </div>
-            <div className="console-field">
-              <div className="target target-one">
-                <span>leaf_disease</span>
-                <small>0.94</small>
-              </div>
-              <div className="target target-two">
-                <span>growth_stage</span>
-                <small>0.88</small>
-              </div>
-              <div className="scan-line" />
-              <span className="coordinate coord-one">x:024 y:086</span>
-              <span className="coordinate coord-two">frame 0037</span>
-              <div className="crosshair">+</div>
-            </div>
-            <div className="console-footer">
-              <span>MODEL: ACTIVE</span>
-              <span>INFERENCE: 42MS</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="proof" aria-label="Portfolio snapshot">
-        <div className="shell proof-grid">
-          <div className="proof-number">
-            <strong>35</strong>
-            <span>Public repositories</span>
-          </div>
-          <div className="proof-themes">
-            <span>Computer Vision</span>
-            <span>Machine Learning</span>
-            <span>Data Science</span>
-            <span>Mobile Development</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="work section shell" id="work" aria-labelledby="work-title">
-        <header className="section-heading">
-          <div>
-            <p className="eyebrow">Selected work / 01—03</p>
-            <h2 id="work-title">Experiments built for the real world.</h2>
-          </div>
-          <p>
-            A selection of projects spanning precision agriculture, predictive
-            maintenance, and computational image enhancement.
-          </p>
-        </header>
-
-        <article className="project project-featured">
-          <div className="project-visual tomatrac-visual">
-            <div className="visual-label">01 / Precision agriculture</div>
+          <figure className="pipeline-visual">
             <Image
-              src="/tomatrac-ui.png"
-              alt="TomaTrac mobile application screens"
-              width="960"
-              height="540"
+              src="/vision-pipeline.png"
+              alt="Conceptual AI system pipeline showing input, model, and output stages without measured results"
+              width={1536}
+              height={1024}
+              priority
               unoptimized
             />
-          </div>
-          <div className="project-copy">
-            <p className="eyebrow">Featured project</p>
-            <h3>TomaTrac</h3>
-            <p className="project-lede">
-              An AI-powered mobile concept for understanding and managing
-              tomato plants—from disease recognition to growth-stage
-              classification.
+            <figcaption>Conceptual system map · illustrative, not measured results</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="work" id="work" aria-labelledby="work-title">
+        <div className="signal-strip shell" aria-label="Portfolio highlights">
+          <a className="signal-feature" href="#collaboration">
+            <span>Featured case study</span>
+            <strong>Ransomware Detection Platform</strong>
+          </a>
+          <a href="#project-tomatrac"><strong>TomaTrac</strong><span>Computer Vision</span></a>
+          <a href="#project-smartstock"><strong>SMARTSTOCK</strong><span>ML · Automation</span></a>
+          <a href="#project-visionclear"><strong>VisionClear</strong><span>Image Analysis</span></a>
+        </div>
+
+        <div className="role-ribbon shell">
+          <span className="role-ribbon-mark" aria-hidden="true">01</span>
+          <strong>IT Specialist · iFAST</strong>
+          <span>Settlement Technology</span>
+        </div>
+
+        <article className="collaboration shell" id="collaboration" aria-labelledby="collaboration-title">
+          <header className="section-heading">
+            <p className="eyebrow">01 / Collaboration spotlight</p>
+            <h2 id="collaboration-title">Ransomware Detection Platform</h2>
+            <p>
+              An end-to-end security demo that connects file inspection and behavioral
+              risk prediction with monitoring, analytics, and recovery workflows.
             </p>
-            <ul className="tech-list" aria-label="TomaTrac technologies">
-              <li>CNN</li>
-              <li>YOLO</li>
-              <li>NLP</li>
-              <li>Fuzzy Logic</li>
-            </ul>
-            <div className="project-facts">
-              <div>
-                <span>Purpose</span>
-                <strong>Plant health &amp; growth insights</strong>
+          </header>
+          <div className="collaboration-grid">
+            <figure className="collaboration-image">
+              <Image
+                src="/ransomware-monitoring.png"
+                alt="Ransomware detection monitoring interface showing behavior guard controls and representative session metrics"
+                width={1440}
+                height={1000}
+                unoptimized
+              />
+              <figcaption>Repository interface · representative UI state, not published results</figcaption>
+            </figure>
+            <div className="collaboration-copy">
+              <p className="collaboration-credit">
+                Co-developed by Yuan Yuan and {" "}
+                <ExternalLink href={links.collaborator}>SIM WENG JIN</ExternalLink>, AI Agent Engineer.
+              </p>
+              <ul className="capability-list">
+                <li>Static PE-file scanning</li>
+                <li>Real-time behavioral monitoring and risk prediction</li>
+                <li>Dashboard analytics</li>
+                <li>Quarantine and restore workflows</li>
+              </ul>
+              <p className="tech-line">
+                React · TypeScript · Vite · Tailwind · FastAPI · Python · SQLite · Docker · ML notebooks
+              </p>
+              <div className="inline-links">
+                <ExternalLink href={links.ransomware}>View repository</ExternalLink>
+                <ExternalLink href={links.collaborator}>SIM WENG JIN on GitHub</ExternalLink>
               </div>
-              <div>
-                <span>Format</span>
-                <strong>AI-enabled mobile experience</strong>
-              </div>
-            </div>
-            <div className="project-links">
-              <a
-                href="https://github.com/yuanyuan-qwq/TomaTrac"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View repository <Arrow />
-              </a>
-              <a
-                href="https://youtu.be/_SMn4LhpHGw?si=aVBkrJA6D6APJMWW"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Watch demo <Arrow />
-              </a>
             </div>
           </div>
         </article>
 
-        <div className="project-grid">
-          <article className="project project-card">
-            <div className="engine-visual" aria-hidden="true">
-              <div className="visual-label">02 / Predictive maintenance</div>
-              <div className="metric-orbit">
-                <span>MLP</span>
-                <div />
-              </div>
-              <div className="metric-stack">
-                <span>RPM</span>
-                <span>Oil pressure</span>
-                <span>Coolant temp</span>
-              </div>
-            </div>
-            <div className="card-copy">
-              <p className="eyebrow">R · Keras · Neural networks</p>
-              <h3>Engine Health Prediction</h3>
-              <p>
-                A feedforward neural network trained to identify engine
-                conditions from operational sensor readings.
-              </p>
-              <div className="metrics" aria-label="Model results">
-                <div>
-                  <strong>19,535</strong>
-                  <span>rows</span>
-                </div>
-                <div>
-                  <strong>66.65%</strong>
-                  <span>accuracy</span>
-                </div>
-                <div>
-                  <strong>83.41%</strong>
-                  <span>recall</span>
-                </div>
-                <div>
-                  <strong>76.18%</strong>
-                  <span>F1 score</span>
-                </div>
-              </div>
-              <a
-                className="text-link"
-                href="https://github.com/yuanyuan-qwq/ANN-AUTOMOTIVE-VEHICLES-ENGINE-HEALTH-PREDICTION"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View repository <Arrow />
-              </a>
-            </div>
-          </article>
-
-          <article className="project project-card">
-            <div className="visionclear-visual">
-              <div className="visual-label">03 / Image enhancement</div>
-              <figure>
-                <Image
-                  src="/visionclear-before.png"
-                  alt="Hazy road scene before enhancement"
-                  width="640"
-                  height="360"
-                  loading="lazy"
-                  unoptimized
-                />
-                <figcaption>Before</figcaption>
-              </figure>
-              <figure>
-                <Image
-                  src="/visionclear-after.png"
-                  alt="Road scene after VisionClear enhancement"
-                  width="640"
-                  height="360"
-                  loading="lazy"
-                  unoptimized
-                />
-                <figcaption>After</figcaption>
-              </figure>
-            </div>
-            <div className="card-copy">
-              <p className="eyebrow">MATLAB · Image processing</p>
-              <h3>VisionClear</h3>
-              <p>
-                A dehazing pipeline designed to improve clarity, contrast, and
-                legibility in outdoor images affected by fog and haze.
-              </p>
-              <ul className="process-list" aria-label="VisionClear process">
-                <li>Multi-Scale Retinex</li>
-                <li>Color recovery</li>
-                <li>Adaptive gamma</li>
-                <li>CLAHE</li>
-                <li>Seamless stitching</li>
-              </ul>
-              <a
-                className="text-link"
-                href="https://github.com/yuanyuan-qwq/VisionClear-Advanced-Techniques-for-Dehazing-and-Enhancing-Images"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View repository <Arrow />
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section
-        className="collaboration section"
-        id="collaboration"
-        aria-labelledby="collaboration-title"
-      >
-        <div className="shell">
-          <header className="section-heading">
+        <section className="project-section shell" aria-labelledby="project-title">
+          <header className="section-heading section-heading-row">
             <div>
-              <p className="eyebrow">Collaboration spotlight / 04</p>
-              <h2 id="collaboration-title">
-                AI security, built as an end-to-end system.
-              </h2>
+              <p className="eyebrow">Selected systems / 02—06</p>
+              <h2 id="project-title">Applied AI, software, and product work.</h2>
             </div>
-            <p>
-              A joint project connecting machine-learning inference with a
-              usable monitoring, response, and recovery workflow.
-            </p>
+            <p>Curated projects spanning computer vision, predictive modelling, image processing, and mobile development.</p>
           </header>
-
-          <article className="collaboration-case">
-            <div className="collaboration-visual">
-              <div className="visual-label">04 / Ransomware detection</div>
-              <Image
-                src="/ransomware-monitoring.png"
-                alt="Ransomware detection monitoring interface showing behavior guard controls and session metrics"
-                width="1440"
-                height="1000"
-                loading="lazy"
-                unoptimized
-              />
-              <span className="image-note">
-                Interface preview · representative session data
-              </span>
-            </div>
-
-            <div className="collaboration-copy">
-              <p className="eyebrow">Joint project</p>
-              <h3>Ransomware Detection Platform</h3>
-              <p className="project-lede">
-                A three-part demo platform that brings file scanning, live
-                behavior analysis, operational analytics, and response tools
-                into one practical security workflow.
-              </p>
-
-              <div
-                className="capability-grid"
-                aria-label="Ransomware platform capabilities"
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article
+                className="project-card"
+                id={`project-${project.visual}`}
+                key={project.title}
               >
-                <div>
-                  <h4>Static PE-file scanning</h4>
-                  <p>Inspect supported executables and DLLs with exported scan models.</p>
+                <ProjectVisual visual={project.visual} />
+                <div className="project-card-copy">
+                  <p className="project-index">{project.index} / {project.category}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <ul className="tag-list" aria-label={`${project.title} technologies`}>
+                    {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                  </ul>
+                  {(project.repository || project.demo) && (
+                    <div className="inline-links">
+                      {project.repository && (
+                        <ExternalLink href={project.repository}>View repository</ExternalLink>
+                      )}
+                      {project.demo && <ExternalLink href={project.demo}>Watch demo</ExternalLink>}
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <h4>Real-time behavioral monitoring</h4>
-                  <p>Aggregate filesystem activity and surface model-based risk predictions.</p>
-                </div>
-                <div>
-                  <h4>Dashboard analytics</h4>
-                  <p>Review monitoring sessions, trends, verdicts, and suspicious windows.</p>
-                </div>
-                <div>
-                  <h4>Quarantine and restore</h4>
-                  <p>Move suspicious files into protected storage and recover them when needed.</p>
-                </div>
-              </div>
-
-              <ul className="tech-list collaboration-stack" aria-label="Project technologies">
-                <li>React</li>
-                <li>TypeScript</li>
-                <li>Vite</li>
-                <li>Tailwind</li>
-                <li>FastAPI</li>
-                <li>Python</li>
-                <li>SQLite</li>
-                <li>Docker</li>
-                <li>Jupyter</li>
-                <li>Machine Learning</li>
-              </ul>
-
-              <div className="collaboration-credit">
-                <span>Co-developed by Yuan Yuan and</span>
-                <a href={collaboratorProfile} target="_blank" rel="noreferrer">
-                  <strong>SIM WENG JIN</strong>
-                  <small>AI Agent Engineer</small>
-                </a>
-              </div>
-
-              <div className="project-links">
-                <a href={ransomwareRepository} target="_blank" rel="noreferrer">
-                  View repository <Arrow />
-                </a>
-                <a href={collaboratorProfile} target="_blank" rel="noreferrer">
-                  Collaborator profile <Arrow />
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </section>
 
-      <section className="about section" id="about" aria-labelledby="about-title">
-        <div className="shell about-grid">
+      <section className="experience section shell" id="experience" aria-labelledby="experience-title">
+        <header className="section-heading section-heading-row">
           <div>
-            <p className="eyebrow light">About / Perspective</p>
-            <h2 id="about-title">
-              Curious about the moment where data becomes useful.
-            </h2>
+            <p className="eyebrow">Experience</p>
+            <h2 id="experience-title">From experimentation to enterprise delivery.</h2>
           </div>
-          <div className="about-copy">
-            <p>
-              I’m Yuan Yuan, an AI and data builder based in Kuala Lumpur. My
-              interests sit at the intersection of computer vision, machine
-              learning, and practical automation.
-            </p>
-            <p>
-              I enjoy turning algorithms into working systems—whether that
-              means teaching a model to recognize plant disease, exploring
-              predictive maintenance, or recovering useful detail from a hazy
-              image.
-            </p>
-            <a href={githubProfile} target="_blank" rel="noreferrer">
-              See all 35 public repositories <Arrow />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="skills section shell" id="skills" aria-labelledby="skills-title">
-        <header className="section-heading compact">
-          <div>
-            <p className="eyebrow">Technical toolkit</p>
-            <h2 id="skills-title">Methods and tools I work with.</h2>
-          </div>
+          <p>Hands-on work across production software, applied AI, teaching, and independent client projects.</p>
         </header>
-        <div className="skill-grid">
-          <div className="skill-group">
-            <span>01</span>
-            <h3>Intelligent systems</h3>
-            <p>CNN · YOLO · MLP · NLP · Fuzzy Logic · Supervised Learning</p>
+        <div className="timeline">
+          {experience.map((item) => (
+            <article className="timeline-item" key={item.company}>
+              <p className="timeline-period">{item.period}</p>
+              <div>
+                <p className="timeline-company">{item.company}</p>
+                <h3>{item.role}</h3>
+                <p>{item.summary}</p>
+                <ul className="tag-list" aria-label={`${item.company} focus areas`}>
+                  {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="supporting-work">
+          <p className="eyebrow">Earlier foundations</p>
+          {supportingExperience.map((item) => <span key={item}>{item}</span>)}
+        </div>
+      </section>
+
+      <section className="education section" id="education" aria-labelledby="education-title">
+        <div className="shell education-grid">
+          <div>
+            <p className="eyebrow">Education & credentials</p>
+            <h2 id="education-title">Computer Science, focused on artificial intelligence.</h2>
           </div>
-          <div className="skill-group">
-            <span>02</span>
-            <h3>Languages &amp; environments</h3>
-            <p>Python · R · MATLAB · Dart · Java · C++ · C# · Jupyter</p>
-          </div>
-          <div className="skill-group">
-            <span>03</span>
-            <h3>Applied interests</h3>
-            <p>
-              Computer Vision · Data Science · Image Processing · Mobile Apps
-              · Automation
-            </p>
+          <article className="education-card">
+            <p className="education-period">2021 — 2025</p>
+            <h3>BSc Computer Science (Artificial Intelligence)</h3>
+            <p>Universiti Teknikal Malaysia Melaka (UTeM)</p>
+            <strong>CGPA 3.75 / 4.00</strong>
+            <ul>
+              <li>AI and computer-vision focus</li>
+              <li>Dean’s merit recognition</li>
+              <li>Workshop 2 AI project recognition</li>
+            </ul>
+          </article>
+          <div className="credential-card">
+            <p className="eyebrow">Résumé-listed credentials</p>
+            <ul>
+              <li>Power BI</li>
+              <li>RapidMiner Machine Learning</li>
+              <li>Google Cloud Platform</li>
+            </ul>
+            <p>Listed as professional learning history; current validation is not implied.</p>
           </div>
         </div>
       </section>
 
-      <section className="cta">
-        <div className="shell cta-inner">
-          <div className="cta-copy">
-            <p className="eyebrow light">Open to AI outsourcing &amp; collaboration</p>
-            <h2>Have an AI project worth building?</h2>
-            <p>
-              I welcome practical AI, computer-vision, automation, and agent
-              projects—from focused prototypes to end-to-end systems.
-            </p>
-          </div>
-          <div className="cta-actions">
-            <a className="button button-primary" href={inquiryLink}>
-              Email Yuan Yuan <Arrow />
-            </a>
-            <a
-              className="button button-ghost"
-              href={githubProfile}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Visit Yuan Yuan on GitHub"
-            >
-              Visit my GitHub <Arrow />
-            </a>
+      <section className="about section shell" id="about" aria-labelledby="about-title">
+        <figure className="portrait-frame">
+          <Image
+            src="/yuan-yuan-portrait.jpg"
+            alt="Lum Fu Yuan (Yuan Yuan) reading a design book in a bookstore"
+            width={393}
+            height={551}
+            unoptimized
+          />
+          <figcaption>Curiosity across technology, systems, and design.</figcaption>
+        </figure>
+        <div className="about-copy">
+          <p className="eyebrow">About</p>
+          <h2 id="about-title">Lum Fu Yuan (Yuan Yuan)</h2>
+          <p className="about-lede">
+            I am an AI-focused computer science graduate and IT Specialist who enjoys
+            turning exploratory models into software people can actually use.
+          </p>
+          <p>
+            University gave me a strong foundation in artificial intelligence and
+            computer vision. My current work at iFAST adds the discipline of enterprise
+            delivery, production support, and clear collaboration. Outside work, I keep
+            building across AI security, agriculture, image analysis, and mobile products.
+          </p>
+          <div className="about-facts">
+            <span><strong>Based in</strong>Kuala Lumpur, Malaysia</span>
+            <span><strong>Current focus</strong>AI systems + enterprise software</span>
+            <span><strong>Available for</strong>Outsourcing + AI collaboration</span>
           </div>
         </div>
       </section>
 
-      <footer>
-        <div className="shell footer-inner">
-          <span>Yuan Yuan · ML / CV builder</span>
-          <span>Kuala Lumpur, Malaysia</span>
+      <section className="skills section" id="skills" aria-labelledby="skills-title">
+        <div className="shell">
+          <header className="section-heading section-heading-row">
+            <div>
+              <p className="eyebrow">Technical toolkit</p>
+              <h2 id="skills-title">Tools chosen around the problem.</h2>
+            </div>
+            <p>A practical stack covering models, APIs, enterprise systems, mobile products, and delivery.</p>
+          </header>
+          <div className="skill-grid">
+            {skillGroups.map((group, index) => (
+              <article key={group.title}>
+                <span className="skill-index">0{index + 1}</span>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
+      </section>
+
+      <section className="contact section" id="contact" aria-labelledby="contact-title">
+        <div className="shell contact-grid">
+          <div>
+            <p className="eyebrow">Contact / New projects</p>
+            <h2 id="contact-title">Open to AI outsourcing & collaboration.</h2>
+            <p>Have a computer-vision, automation, AI-agent, or software problem to explore? Tell me what you are trying to build.</p>
+            <div className="contact-actions">
+              <a className="button button-primary" href={links.email}>Email Yuan Yuan</a>
+              <ExternalLink href={links.whatsapp}>WhatsApp</ExternalLink>
+            </div>
+          </div>
+          <address className="contact-details">
+            <a href={links.email}>yuanyuanitsolution@gmail.com</a>
+            <a href={links.phone}>+60 11-7515 2070</a>
+            <ExternalLink href={links.linkedin}>LinkedIn</ExternalLink>
+            <ExternalLink href={links.github}>GitHub</ExternalLink>
+          </address>
+        </div>
+      </section>
+
+      <footer className="footer shell">
+        <a className="wordmark footer-wordmark" href="#top">
+          <span className="wordmark-mark" aria-hidden="true">YY</span>
+          <strong>Yuan Yuan Vision Lab</strong>
+        </a>
+        <p>© 2026 Lum Fu Yuan. Models, systems, and thoughtful delivery.</p>
       </footer>
     </main>
   );

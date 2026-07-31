@@ -23,12 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
     requestHeaders.get("x-forwarded-proto") ??
     (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
+  const title = "Lum Fu Yuan (Yuan Yuan) | AI & Computer Vision Engineer";
   const description =
-    "Yuan Yuan builds practical computer-vision and machine-learning systems and welcomes AI outsourcing and collaboration projects.";
+    "Yuan Yuan Vision Lab is the portfolio of Lum Fu Yuan, an AI-focused IT Specialist building practical computer-vision, machine-learning, and enterprise systems.";
 
   return {
     metadataBase: new URL(origin),
-    title: "Yuan Yuan | ML & Computer Vision Portfolio",
+    title,
     description,
     icons: {
       icon: "/favicon.svg",
@@ -37,20 +38,20 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       url: origin,
-      title: "Yuan Yuan | ML & Computer Vision Portfolio",
+      title,
       description,
       images: [
         {
           url: new URL("/og.png", origin).toString(),
-          width: 1536,
-          height: 1024,
-          alt: "Yuan Yuan — ML, computer vision, and AI collaboration portfolio",
+          width: 1200,
+          height: 630,
+          alt: "Lum Fu Yuan and Yuan Yuan Vision Lab — AI, computer vision, and enterprise systems portfolio",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Yuan Yuan | ML & Computer Vision Portfolio",
+      title,
       description,
       images: [new URL("/og.png", origin).toString()],
     },
