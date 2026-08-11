@@ -92,6 +92,25 @@ test("renders verified collaboration, professional links, and inquiry details", 
   assert.match(html, /href="https:\/\/github\.com\/yuanyuan-qwq"/i);
 });
 
+test("renders the expanded iFAST production and delivery experience", async () => {
+  const html = await (await render()).text();
+
+  assert.match(html, /class="experience-details"/i);
+  assert.match(html, /live production support/i);
+  assert.match(html, /Singapore server monitoring/i);
+  assert.match(html, /Settlement, Cash Service, Bank, and Insurance systems/i);
+  assert.match(html, /T\+1[^<]*near-instant completion within seconds/i);
+  assert.match(html, /Kubernetes clusters/i);
+  assert.match(html, /Nginx\/LB/i);
+  assert.match(html, /API gateway/i);
+  assert.match(html, /Jenkins/i);
+  assert.match(html, /Argo CD/i);
+  assert.match(html, /end-to-end delivery/i);
+  assert.match(html, /AI \+ KBS Settlement knowledge base/i);
+  assert.match(html, /Obsidian/i);
+  assert.match(html, /reduce repeated work and AI token usage/i);
+});
+
 test("ships accessible local imagery, metadata, and interaction affordances", async () => {
   const html = await (await render()).text();
   const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");

@@ -229,7 +229,13 @@ export default function Home() {
               <div>
                 <p className="timeline-company">{item.company}</p>
                 <h3>{item.role}</h3>
-                <p>{item.summary}</p>
+                {typeof item.summary === "string" ? (
+                  <p>{item.summary}</p>
+                ) : (
+                  <ul className="experience-details">
+                    {item.summary.map((detail) => <li key={detail}>{detail}</li>)}
+                  </ul>
+                )}
                 <ul className="tag-list" aria-label={`${item.company} focus areas`}>
                   {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>

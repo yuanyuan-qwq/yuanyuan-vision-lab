@@ -87,9 +87,14 @@ export const experience = [
     period: "2025 — present",
     company: "iFAST",
     role: "Full-stack Developer Intern → IT Specialist",
-    summary:
-      "Progressed from internship into an IT Specialist role supporting Settlement technology. Contribute to reliable enterprise delivery, production support, system enhancements, and cross-team problem solving while keeping operational details confidential.",
-    tags: ["Enterprise development", "Settlement technology", "Production support"],
+    summary: [
+      "Provided live production support, Singapore server monitoring, and cross-team issue resolution.",
+      "Enhanced Settlement, Cash Service, Bank, and Insurance systems, including accelerating withdrawal processing from T+1 to near-instant completion within seconds.",
+      "Worked with infrastructure teams to manage Kubernetes clusters and delivery tooling across DevOps, Nginx/LB, H5, microservices, API gateway, queue-based chain processing, Jenkins, and Argo CD.",
+      "Managed end-to-end delivery from requirements, ERD, UI/UX, and quotations through development, testing, and deployment.",
+      "Built an AI + KBS Settlement knowledge base with Obsidian to help new joiners understand system logic faster, reduce repeated work and AI token usage.",
+    ],
+    tags: ["Live support", "Settlement systems", "Kubernetes", "End-to-end delivery", "AI knowledge base"],
   },
   {
     period: "2024 — 2025",
