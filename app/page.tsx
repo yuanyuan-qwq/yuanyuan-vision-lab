@@ -56,14 +56,37 @@ function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"]
 
   if (visual === "tomatrac") {
     return (
-      <div className="project-image project-image-tomatrac">
-        <Image
-          src="/tomatrac-ui.png"
-          alt="TomaTrac mobile application screens"
-          width={960}
-          height={540}
-          unoptimized
-        />
+      <div className="tomatrac-gallery">
+        <a className="tomatrac-gallery-primary" href="/tomatrac-app-overview.jpg" target="_blank" rel="noreferrer" aria-label="Open the full-size TomaTrac application overview">
+          <figure>
+            <Image src="/tomatrac-app-overview.jpg" alt="TomaTrac mobile application overview with scan, growth-stage, prediction, and chatbot screens" width={1920} height={1080} unoptimized />
+            <figcaption>Mobile product</figcaption>
+          </figure>
+        </a>
+        <a href="/tomatrac-disease-recognition.jpg" target="_blank" rel="noreferrer" aria-label="Open the full-size TomaTrac disease-recognition interface">
+          <figure>
+            <Image src="/tomatrac-disease-recognition.jpg" alt="TomaTrac disease recognition and plant care interface screens" width={1920} height={1080} unoptimized />
+            <figcaption>Disease recognition</figcaption>
+          </figure>
+        </a>
+        <a href="/tomatrac-methodology.jpg" target="_blank" rel="noreferrer" aria-label="Open the full-size TomaTrac methodology poster">
+          <figure>
+            <Image src="/tomatrac-methodology.jpg" alt="TomaTrac project methodology, modules, results, and target users poster" width={2246} height={2058} unoptimized />
+            <figcaption>System methodology</figcaption>
+          </figure>
+        </a>
+        <a className="tomatrac-gallery-training" href="/tomatrac-cnn-training.jpg" target="_blank" rel="noreferrer" aria-label="Open the full-size TomaTrac CNN training evidence">
+          <figure>
+            <Image src="/tomatrac-cnn-training.jpg" alt="TomaTrac CNN training notebook with dataset examples and learning curves" width={1920} height={1080} unoptimized />
+            <figcaption>CNN training</figcaption>
+          </figure>
+        </a>
+        <a className="tomatrac-gallery-training" href="/tomatrac-yolo-training.jpg" target="_blank" rel="noreferrer" aria-label="Open the full-size TomaTrac YOLO training evidence">
+          <figure>
+            <Image src="/tomatrac-yolo-training.jpg" alt="TomaTrac YOLO training output with tomato detection example" width={1920} height={1080} unoptimized />
+            <figcaption>YOLO training</figcaption>
+          </figure>
+        </a>
       </div>
     );
   }

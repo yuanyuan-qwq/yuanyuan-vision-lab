@@ -11,47 +11,63 @@
 
 ### SMARTSTOCK gallery
 
-- Source visual truth:
-  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-c3e4f3d3-2263-4b84-87ac-84c3c9b85322.png` (940 × 547)
-  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-99e3fd32-547b-42d3-9e8d-d0bcbf605128.png` (940 × 547)
-  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-552d2efd-e506-4341-a3a7-4a1af218cdec.png` (940 × 551)
+- Source visual truth: three supplied interface captures at approximately 940 × 550 pixels each.
 - Browser-rendered implementation: `.codex-qa/smartstock-gallery-focused.png` (577 × 300)
 - Combined source/implementation comparison: `.codex-qa/smartstock-comparison.png`
 - Desktop viewport: 1280 × 720 CSS pixels at 1× density
 - Mobile viewport: 390 × 844 CSS pixels at 1× density
-- State: SMARTSTOCK project card visible with all three gallery images loaded
+
+### TomaTrac gallery
+
+- Source visual truth:
+  - `E:\Downloads\Project helper\15.jpg` (1920 × 1080), mobile product overview
+  - `E:\Downloads\Project helper\14.jpg` (1920 × 1080), disease recognition interface
+  - `E:\Downloads\Project helper\TomoTrac.JPG` (2246 × 2058), methodology poster
+  - `E:\Downloads\Project helper\21.jpg` (1920 × 1080), CNN training notebook
+  - `E:\Downloads\Project helper\22.jpg` (1920 × 1080), YOLO training output
+- Desktop full-view evidence: `.codex-qa/tomatrac-desktop-viewport.png` at a 1280 × 900 viewport (1265 × 900 CSS content area)
+- Desktop focused evidence: `.codex-qa/tomatrac-gallery-focused.png` (592 × 452)
+- Mobile full-view evidence: `.codex-qa/tomatrac-mobile-viewport.png` at a 390 × 844 viewport (375 × 844 CSS content area)
+- Combined source/implementation comparison: `.codex-qa/tomatrac-source-implementation-comparison.png` (1800 × 1200)
+- State: TomaTrac project card visible with all five supplied images loaded
 
 ## Full-view comparison
 
-- The desktop portfolio retains the approved navy-and-lime hierarchy, typography, technical pipeline, and project-card system.
-- The 390 × 844 mobile capture in `.codex-qa/smartstock-mobile-viewport.png` shows the three SMARTSTOCK screens stacked at their natural aspect ratios without horizontal overflow or clipped content.
+- The desktop portfolio retains the approved navy-and-lime hierarchy, typography, and project-card system.
+- The TomaTrac desktop gallery uses a 577 × 430 CSS-pixel mosaic: the product overview leads, the disease and methodology views support it, and the two training views form a balanced evidence row.
+- At 390 × 844, the gallery becomes a two-column layout. Product, disease, and methodology assets span the full card width; CNN and YOLO training remain paired beneath them.
+- No horizontal overflow or clipped source content was observed at either viewport.
 
 ## Focused region comparison
 
-- The combined comparison confirms the dashboard, CCTV monitoring, and inventory screenshots are the supplied authentic assets, preserve their full frames, and remain sharp enough for the card dimensions.
-- Desktop uses the dashboard as the primary visual with two supporting views. Mobile switches to a single-column stack for readability.
-- Small navy-and-lime captions identify each interface without altering the source images.
+- The side-by-side comparison confirms that all five authentic supplied assets are present and preserve their source content.
+- Images use `object-fit: contain`, so phone frames, training curves, console output, and methodology content are not cropped or stretched.
+- Each tile has a concise navy-and-lime caption and opens the full-size local image for closer inspection.
+- The mobile product overview is visually dominant, while the methodology and training images remain identifiable and accessible at their original size through the full-size links.
 
 ## Fidelity surfaces
 
-- **Fonts and typography:** Existing Geist and Geist Mono hierarchy remains unchanged; captions use the established technical-label style.
-- **Spacing and layout rhythm:** The gallery fits the existing 300px desktop project-visual slot and becomes a natural-height stack on mobile.
-- **Colors and visual tokens:** Borders, captions, and background use the existing navy, lime, and soft-line tokens.
-- **Image quality and asset fidelity:** All three supplied PNGs are used directly with `object-fit: contain`; no image content is regenerated, stretched, or cropped.
-- **Copy and content:** Descriptive alternative text and short captions accurately identify analytics, CCTV monitoring, and inventory management views.
+- **Fonts and typography:** Existing Geist and Geist Mono hierarchy remains unchanged; captions use the established technical-label treatment.
+- **Spacing and layout rhythm:** The mosaic aligns to the existing project visual boundaries on desktop and changes to a compact, readable flow on mobile.
+- **Colors and visual tokens:** Tile borders, caption overlays, and backgrounds use the established navy, lime, and soft-line tokens.
+- **Image quality and asset fidelity:** The five supplied JPEGs are copied directly into `public/`; no source image is regenerated, filtered, or cropped.
+- **Copy and content:** Descriptive alternative text and captions identify the product overview, disease recognition, system methodology, CNN training, and YOLO training evidence.
 
 ## Accessibility and behavior
 
-- All three screenshots have descriptive alternative text.
-- No horizontal overflow was detected at desktop or 390px mobile widths.
+- All five images have descriptive alternative text.
+- Each full-size image link has an explicit accessible name and a visible keyboard focus state.
+- The TomaTrac navigation signal was activated in-browser and correctly scrolled the project into view.
+- All image links resolve to local public assets; browser inspection confirmed all five images loaded successfully.
 - Browser console inspection found no application warnings or errors.
-- The gallery is static product evidence and introduces no inaccessible controls or interaction traps.
+- Reduced-motion rules continue to disable nonessential animation, and the gallery introduces no interaction trap.
 
 ## Comparison history
 
 - Portfolio pass 1 found a hero image aspect-ratio issue; responsive `height: auto` behavior resolved it.
 - Portfolio pass 2 passed with no unresolved P0, P1, or P2 findings.
-- SMARTSTOCK pass 1 passed: the supplied images remained uncropped, the desktop hierarchy was clear, and the mobile stack remained readable. No P0, P1, or P2 fix iteration was required.
+- SMARTSTOCK pass 1 passed without requiring a P0, P1, or P2 fix iteration.
+- TomaTrac pass 1 passed: all supplied assets remained uncropped, the desktop hierarchy was clear, the mobile layout was readable, and no P0, P1, or P2 fix iteration was required.
 
 ## Findings
 
@@ -59,7 +75,7 @@
 
 ## Follow-up polish
 
-- P3: The two desktop supporting screenshots are intentionally smaller than the dashboard; users can rely on the mobile stack for a larger sequential view.
+- P3: The detailed methodology and training text is intentionally compact inside the project card; each tile opens a full-size image for detailed reading.
 
 ## Final result
 
