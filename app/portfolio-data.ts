@@ -2,8 +2,7 @@ export const links = {
   github: "https://github.com/yuanyuan-qwq",
   linkedin: "https://www.linkedin.com/in/lum-fu-yuan-328578170",
   email: "mailto:yuanyuanitsolution@gmail.com?subject=AI%20project%20inquiry",
-  phone: "tel:+601175152070",
-  whatsapp: "https://wa.me/601175152070",
+  whatsapp: "https://wa.link/btjeel",
   ransomware: "https://github.com/AI-Computer-Vision/ransomware_detection",
   collaborator: "https://github.com/Gozilasim",
 } as const;

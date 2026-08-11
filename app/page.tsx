@@ -349,7 +349,7 @@ export default function Home() {
           </div>
           <address className="contact-details">
             <a href={links.email}>yuanyuanitsolution@gmail.com</a>
-            <a href={links.phone}>+60 11-7515 2070</a>
+            <ExternalLink href={links.whatsapp}>WhatsApp</ExternalLink>
             <ExternalLink href={links.linkedin}>LinkedIn</ExternalLink>
             <ExternalLink href={links.github}>GitHub</ExternalLink>
           </address>

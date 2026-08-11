@@ -85,9 +85,9 @@ test("renders verified collaboration, professional links, and inquiry details", 
   assert.match(html, /href="https:\/\/github\.com\/Gozilasim"/i);
   assert.match(html, /href="mailto:yuanyuanitsolution@gmail\.com/i);
   assert.match(html, /yuanyuanitsolution@gmail\.com/i);
-  assert.match(html, /\+60 11-7515 2070/i);
-  assert.match(html, /href="tel:\+601175152070"/i);
-  assert.match(html, /href="https:\/\/wa\.me\/601175152070"/i);
+  assert.match(html, /href="https:\/\/wa\.link\/btjeel"/i);
+  assert.doesNotMatch(html, /\+60 11-7515 2070|601175152070/i);
+  assert.doesNotMatch(html, /href="tel:/i);
   assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/lum-fu-yuan-328578170"/i);
   assert.match(html, /href="https:\/\/github\.com\/yuanyuan-qwq"/i);
 });
