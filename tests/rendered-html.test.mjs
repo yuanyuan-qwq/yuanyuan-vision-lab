@@ -111,6 +111,20 @@ test("renders the expanded iFAST production and delivery experience", async () =
   assert.match(html, /reduce repeated work and AI token usage/i);
 });
 
+test("renders the additional algorithm and AI repositories", async () => {
+  const html = await (await render()).text();
+
+  assert.match(html, /Fuzzy C-Means/i);
+  assert.match(html, /countries most in need of assistance/i);
+  assert.match(html, /href="https:\/\/github\.com\/yuanyuan-qwq\/Fuzzy-C-Means"/i);
+  assert.match(html, /Dijkstra(?:’|&#x27;|&apos;|')s Algorithm/i);
+  assert.match(html, /shortest path/i);
+  assert.match(html, /href="https:\/\/github\.com\/yuanyuan-qwq\/Dijkstra-s-algorithm"/i);
+  assert.match(html, /Genetic Algorithms/i);
+  assert.match(html, /CCTV placement/i);
+  assert.match(html, /href="https:\/\/github\.com\/yuanyuan-qwq\/Genetic-Algorithms-"/i);
+});
+
 test("ships accessible local imagery, metadata, and interaction affordances", async () => {
   const html = await (await render()).text();
   const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");

@@ -24,7 +24,15 @@ export type Project = {
   technologies: readonly string[];
   repository?: string;
   demo?: string;
-  visual: "smartstock" | "tomatrac" | "visionclear" | "engine" | "flutter";
+  visual:
+    | "smartstock"
+    | "tomatrac"
+    | "visionclear"
+    | "engine"
+    | "flutter"
+    | "fuzzy"
+    | "dijkstra"
+    | "genetic";
 };
 
 export const projects: readonly Project[] = [
@@ -79,6 +87,36 @@ export const projects: readonly Project[] = [
     technologies: ["Flutter", "Dart", "Mobile UI", "Product Design"],
     repository: "https://github.com/yuanyuan-qwq/time_management_mobile_app_prod",
     visual: "flutter",
+  },
+  {
+    index: "07",
+    title: "Fuzzy C-Means",
+    category: "Unsupervised clustering",
+    description:
+      "A country-data clustering study using Fuzzy C-Means to identify countries most in need of assistance.",
+    technologies: ["Python", "Jupyter", "Fuzzy C-Means", "Clustering"],
+    repository: "https://github.com/yuanyuan-qwq/Fuzzy-C-Means",
+    visual: "fuzzy",
+  },
+  {
+    index: "08",
+    title: "Dijkstra’s Algorithm",
+    category: "Graph algorithms",
+    description:
+      "A Python shortest-path implementation using Dijkstra’s algorithm and a heap with O(E log V) complexity.",
+    technologies: ["Python", "Dijkstra", "Heap", "Graph Algorithms"],
+    repository: "https://github.com/yuanyuan-qwq/Dijkstra-s-algorithm",
+    visual: "dijkstra",
+  },
+  {
+    index: "09",
+    title: "Genetic Algorithms",
+    category: "Evolutionary optimization",
+    description:
+      "An evolutionary-computing project for optimizing CCTV placement in an office lobby through population, fitness, selection, crossover, and mutation strategies.",
+    technologies: ["Genetic Algorithms", "Optimization", "Fitness Functions", "Evolutionary Computing"],
+    repository: "https://github.com/yuanyuan-qwq/Genetic-Algorithms-",
+    visual: "genetic",
   },
 ];
 

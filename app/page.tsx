@@ -62,6 +62,9 @@ function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"]
     smartstock: ["WAREHOUSE", "DETECT", "VERIFY", "WORKFLOW"],
     engine: ["SENSOR INPUT", "NEURAL NETWORK", "ENGINE CONDITION"],
     flutter: ["PLAN", "PRIORITISE", "FOCUS", "REVIEW"],
+    fuzzy: ["FUZZY CLUSTERS", "MEMBERSHIP", "COUNTRY DATA", "ASSISTANCE"],
+    dijkstra: ["SHORTEST PATH", "GRAPH", "MIN HEAP", "O(E log V)"],
+    genetic: ["CCTV OPTIMIZATION", "POPULATION", "FITNESS", "EVOLUTION"],
   }[visual];
 
   return (
@@ -179,10 +182,10 @@ export default function Home() {
         <section className="project-section shell" aria-labelledby="project-title">
           <header className="section-heading section-heading-row">
             <div>
-              <p className="eyebrow">Selected systems / 02—06</p>
+              <p className="eyebrow">Selected systems / 02—09</p>
               <h2 id="project-title">Applied AI, software, and product work.</h2>
             </div>
-            <p>Curated projects spanning computer vision, predictive modelling, image processing, and mobile development.</p>
+            <p>Curated projects spanning computer vision, predictive modelling, clustering, graph algorithms, evolutionary optimization, image processing, and mobile development.</p>
           </header>
           <div className="project-grid">
             {projects.map((project) => (
