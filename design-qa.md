@@ -92,6 +92,30 @@
 - P3: The detailed methodology and training text is intentionally compact inside the project card; each tile opens a full-size image for detailed reading.
 - P3: Small text inside the Time Management screenshots is compact at card size; the image opens full-size for detailed inspection.
 
+## Fuzzy C-Means gallery QA
+
+- Source visual truth:
+  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-4f5400cf-07c2-4188-af46-617103bd84d0.png` (1273 x 1353), data preparation, statistics, correlations, and distributions.
+  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-1f3ae221-42f8-41b5-bf45-0c1fa7a32f16.png` (1212 x 1142), outlier inspection, FCM modelling steps, and clustered results.
+- Browser-rendered implementation:
+  - Desktop full view: `.codex-qa/fuzzy-desktop.png` at a 1280 x 900 viewport (1265 x 900 CSS content area, 1x density).
+  - Desktop focused view: `.codex-qa/fuzzy-focused.png` (577 x 300).
+  - Mobile full view: `.codex-qa/fuzzy-mobile.png` at a 390 x 844 viewport (375 x 844 CSS content area, 1x density).
+  - Combined source/implementation comparison: `.codex-qa/fuzzy-comparison.png` (1400 x 1200).
+- State and layout: both authentic report pages loaded; desktop uses a two-column 576.5 x 300 CSS-pixel gallery, while mobile stacks the complete pages in a 345 x 693.7 CSS-pixel gallery.
+- Full-view comparison: the portfolio keeps the approved navy-and-lime project-card system, and no horizontal overflow appears at either viewport.
+- Focused comparison: both pages are preserved without crop or distortion. Their source order, diagrams, tables, and text regions remain intact, with full-size links available for detailed reading.
+- Fonts and typography: the report artwork remains unmodified; captions use the established Geist Mono technical-label treatment.
+- Spacing and layout rhythm: the equal desktop columns align with the existing card boundary; the mobile stack preserves natural aspect ratios and a clear reading order.
+- Colors and visual tokens: source-white pages remain neutral against the navy card, while captions and dividers use the established lime and soft-line tokens.
+- Image quality and asset fidelity: both supplied PNGs are copied directly, with `object-fit: contain` on desktop and natural aspect ratios on mobile; no regeneration, filtering, stretching, or crop is applied.
+- Copy and content: captions distinguish data preparation from FCM modelling, and descriptive alternative text names the visible statistics, correlations, outlier plots, modelling steps, and clustered results.
+- Accessibility and behavior: both links have explicit accessible names, visible keyboard focus treatment, successful image loading, and no responsive overflow. Browser console inspection found no warnings or errors.
+- Primary interactions tested: responsive stacking and both full-size image links were present and keyboard-addressable in the rendered DOM.
+- Comparison history: Fuzzy C-Means pass 1 passed with no actionable P0, P1, or P2 differences, so no fix iteration was required.
+- Findings: no actionable P0, P1, or P2 findings.
+- Follow-up polish (P3): report text is intentionally compact inside the card; each page opens full-size for detailed reading.
+
 ## Final result
 
 passed

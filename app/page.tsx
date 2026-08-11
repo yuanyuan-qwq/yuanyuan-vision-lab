@@ -141,9 +141,49 @@ function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"]
     );
   }
 
+  if (visual === "fuzzy") {
+    return (
+      <div className="fuzzy-gallery">
+        <a
+          href="/fuzzy-c-means-analysis.png"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open the full-size Fuzzy C-Means data preparation report"
+        >
+          <figure>
+            <Image
+              src="/fuzzy-c-means-analysis.png"
+              alt="Fuzzy C-Means data preparation report with statistics, dataframe summary, correlation matrix, and feature distributions"
+              width={1273}
+              height={1353}
+              unoptimized
+            />
+            <figcaption>Data preparation</figcaption>
+          </figure>
+        </a>
+        <a
+          href="/fuzzy-c-means-modelling.png"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open the full-size Fuzzy C-Means modelling and results report"
+        >
+          <figure>
+            <Image
+              src="/fuzzy-c-means-modelling.png"
+              alt="Fuzzy C-Means modelling and clustered results report with outlier box plots, algorithm steps, and clustered dataframe"
+              width={1212}
+              height={1142}
+              unoptimized
+            />
+            <figcaption>FCM modelling</figcaption>
+          </figure>
+        </a>
+      </div>
+    );
+  }
+
   const labels = {
     engine: ["SENSOR INPUT", "NEURAL NETWORK", "ENGINE CONDITION"],
-    fuzzy: ["FUZZY CLUSTERS", "MEMBERSHIP", "COUNTRY DATA", "ASSISTANCE"],
     dijkstra: ["SHORTEST PATH", "GRAPH", "MIN HEAP", "O(E log V)"],
     genetic: ["CCTV OPTIMIZATION", "POPULATION", "FITNESS", "EVOLUTION"],
   }[visual];
