@@ -136,6 +136,7 @@ test("ships accessible local imagery, metadata, and interaction affordances", as
   assert.match(html, /alt="TomaTrac CNN training notebook/i);
   assert.match(html, /alt="TomaTrac YOLO training output/i);
   assert.match(html, /alt="TomaTrac project methodology/i);
+  assert.match(html, /alt="Time Management Flutter application screens/i);
   assert.match(html, /alt="SMARTSTOCK analytics dashboard/i);
   assert.match(html, /alt="SMARTSTOCK CCTV monitoring interface/i);
   assert.match(html, /alt="SMARTSTOCK inventory management interface/i);
@@ -158,6 +159,7 @@ test("ships accessible local imagery, metadata, and interaction affordances", as
     access(new URL("../public/tomatrac-cnn-training.jpg", import.meta.url)),
     access(new URL("../public/tomatrac-yolo-training.jpg", import.meta.url)),
     access(new URL("../public/tomatrac-methodology.jpg", import.meta.url)),
+    access(new URL("../public/time-management-flutter.jpg", import.meta.url)),
     access(new URL("../public/smartstock-dashboard.png", import.meta.url)),
     access(new URL("../public/smartstock-monitoring.png", import.meta.url)),
     access(new URL("../public/smartstock-inventory.png", import.meta.url)),

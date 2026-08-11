@@ -118,9 +118,31 @@ function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"]
     );
   }
 
+  if (visual === "flutter") {
+    return (
+      <a
+        className="project-image project-image-flutter"
+        href="/time-management-flutter.jpg"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Open the full-size Time Management Flutter application interface"
+      >
+        <figure>
+          <Image
+            src="/time-management-flutter.jpg"
+            alt="Time Management Flutter application screens showing sign-in, focus timer, task creation, and productivity statistics"
+            width={1920}
+            height={1080}
+            unoptimized
+          />
+          <figcaption>Flutter mobile product</figcaption>
+        </figure>
+      </a>
+    );
+  }
+
   const labels = {
     engine: ["SENSOR INPUT", "NEURAL NETWORK", "ENGINE CONDITION"],
-    flutter: ["PLAN", "PRIORITISE", "FOCUS", "REVIEW"],
     fuzzy: ["FUZZY CLUSTERS", "MEMBERSHIP", "COUNTRY DATA", "ASSISTANCE"],
     dijkstra: ["SHORTEST PATH", "GRAPH", "MIN HEAP", "O(E log V)"],
     genetic: ["CCTV OPTIMIZATION", "POPULATION", "FITNESS", "EVOLUTION"],
