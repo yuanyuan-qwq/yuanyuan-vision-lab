@@ -132,6 +132,9 @@ test("ships accessible local imagery, metadata, and interaction affordances", as
 
   assert.match(html, /alt="Ransomware detection monitoring interface/i);
   assert.match(html, /alt="TomaTrac mobile application screens"/i);
+  assert.match(html, /alt="SMARTSTOCK analytics dashboard/i);
+  assert.match(html, /alt="SMARTSTOCK CCTV monitoring interface/i);
+  assert.match(html, /alt="SMARTSTOCK inventory management interface/i);
   assert.match(html, /alt="Hazy road scene before enhancement"/i);
   assert.match(html, /alt="Road scene after VisionClear enhancement"/i);
   assert.match(html, /alt="Lum Fu Yuan \(Yuan Yuan\)/i);
@@ -147,6 +150,9 @@ test("ships accessible local imagery, metadata, and interaction affordances", as
   await Promise.all([
     access(new URL("../public/ransomware-monitoring.png", import.meta.url)),
     access(new URL("../public/tomatrac-ui.png", import.meta.url)),
+    access(new URL("../public/smartstock-dashboard.png", import.meta.url)),
+    access(new URL("../public/smartstock-monitoring.png", import.meta.url)),
+    access(new URL("../public/smartstock-inventory.png", import.meta.url)),
     access(new URL("../public/visionclear-before.png", import.meta.url)),
     access(new URL("../public/visionclear-after.png", import.meta.url)),
     access(new URL("../public/yuan-yuan-portrait.jpg", import.meta.url)),

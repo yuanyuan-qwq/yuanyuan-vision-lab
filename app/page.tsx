@@ -17,6 +17,43 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 }
 
 function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"] }) {
+  if (visual === "smartstock") {
+    return (
+      <div className="smartstock-gallery">
+        <figure className="smartstock-gallery-primary">
+          <Image
+            src="/smartstock-dashboard.png"
+            alt="SMARTSTOCK analytics dashboard with stock, client, parking, shelf, and restock summaries"
+            width={940}
+            height={547}
+            unoptimized
+          />
+          <figcaption>Dashboard analytics</figcaption>
+        </figure>
+        <figure>
+          <Image
+            src="/smartstock-monitoring.png"
+            alt="SMARTSTOCK CCTV monitoring interface showing people counting and parking-space detection"
+            width={940}
+            height={547}
+            unoptimized
+          />
+          <figcaption>CCTV monitoring</figcaption>
+        </figure>
+        <figure>
+          <Image
+            src="/smartstock-inventory.png"
+            alt="SMARTSTOCK inventory management interface with product search and stock editing controls"
+            width={940}
+            height={551}
+            unoptimized
+          />
+          <figcaption>Inventory management</figcaption>
+        </figure>
+      </div>
+    );
+  }
+
   if (visual === "tomatrac") {
     return (
       <div className="project-image project-image-tomatrac">
@@ -59,7 +96,6 @@ function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"]
   }
 
   const labels = {
-    smartstock: ["WAREHOUSE", "DETECT", "VERIFY", "WORKFLOW"],
     engine: ["SENSOR INPUT", "NEURAL NETWORK", "ENGINE CONDITION"],
     flutter: ["PLAN", "PRIORITISE", "FOCUS", "REVIEW"],
     fuzzy: ["FUZZY CLUSTERS", "MEMBERSHIP", "COUNTRY DATA", "ASSISTANCE"],

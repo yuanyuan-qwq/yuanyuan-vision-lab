@@ -184,6 +184,12 @@ p { color: var(--muted); line-height: 1.72; }
 .project-image { height: 300px; overflow: hidden; border-bottom: 1px solid var(--line-soft); background: #0a2a31; }
 .project-image img { width: 100%; height: 100%; object-fit: cover; }
 .project-image-tomatrac img { object-position: center; }
+.smartstock-gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; height: 300px; overflow: hidden; border-bottom: 1px solid var(--line-soft); background: #031920; }
+.smartstock-gallery figure { position: relative; min-width: 0; min-height: 0; margin: 0; overflow: hidden; border-left: 1px solid var(--line-soft); }
+.smartstock-gallery figure + figure { border-bottom: 1px solid var(--line-soft); }
+.smartstock-gallery-primary { grid-row: 1 / 3; border-left: 0 !important; }
+.smartstock-gallery img { width: 100%; height: 100%; object-fit: contain; background: #071d25; }
+.smartstock-gallery figcaption { position: absolute; left: 10px; bottom: 10px; padding: 6px 8px; background: rgba(2, 21, 27, 0.9); color: var(--lime); font: 0.6rem var(--font-geist-mono), monospace; text-transform: uppercase; }
 .visionclear-pair { display: grid; grid-template-columns: 1fr 1fr; height: 300px; border-bottom: 1px solid var(--line-soft); }
 .visionclear-pair figure { position: relative; min-width: 0; margin: 0; overflow: hidden; }
 .visionclear-pair figure:first-child { border-right: 1px solid var(--line); }
@@ -335,7 +341,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .collaboration-image img { aspect-ratio: 1.15; }
   .project-card-copy { padding: 25px 22px; }
   .project-card-copy > p:not(.project-index) { min-height: auto; }
-  .project-image, .visionclear-pair, .type-visual { height: 230px; }
+  .project-image, .visionclear-pair, .type-visual, .smartstock-gallery { height: 230px; }
+  .smartstock-gallery { display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(3, auto); height: auto; }
+  .smartstock-gallery figure, .smartstock-gallery-primary { grid-row: auto; aspect-ratio: 940 / 549; border-left: 0 !important; border-bottom: 1px solid var(--line-soft); }
   .type-visual > strong { font-size: 3.2rem; }
   .timeline-item { grid-template-columns: 1fr; gap: 8px; }
   .education-card, .credential-card { padding: 28px 22px; }

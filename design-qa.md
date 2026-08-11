@@ -2,35 +2,65 @@
 
 ## Evidence
 
+### Portfolio direction
+
 - Reference: `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-9f0c09c0-e685-4f17-b061-41b68a36a501.png` (1487 × 1058)
 - Desktop implementation: `.codex-qa/design-desktop-1440x1024-v2.png` (browser content area 1425 × 1013 at a 1440 × 1024 viewport)
 - Normalized comparison: `.codex-qa/design-comparison.png`
 - Additional responsive inspection: 820 × 1024 tablet and 390 × 844 mobile
-- Pixel density: 1×
-- State: initial page load; mobile menu also verified open, Escape-close, and closed
 
-## Comparison history
+### SMARTSTOCK gallery
 
-### Pass 1
+- Source visual truth:
+  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-c3e4f3d3-2263-4b84-87ac-84c3c9b85322.png` (940 × 547)
+  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-99e3fd32-547b-42d3-9e8d-d0bcbf605128.png` (940 × 547)
+  - `C:\Users\yuan\AppData\Local\Temp\codex-clipboard-552d2efd-e506-4341-a3a7-4a1af218cdec.png` (940 × 551)
+- Browser-rendered implementation: `.codex-qa/smartstock-gallery-focused.png` (577 × 300)
+- Combined source/implementation comparison: `.codex-qa/smartstock-comparison.png`
+- Desktop viewport: 1280 × 720 CSS pixels at 1× density
+- Mobile viewport: 390 × 844 CSS pixels at 1× density
+- State: SMARTSTOCK project card visible with all three gallery images loaded
 
-- **P1 · Image aspect ratio:** the hero pipeline expanded beyond its intended height because global responsive image sizing did not explicitly preserve height. This pushed the featured-work strip well below the reference fold. Fixed in `app/globals.css` with responsive `height: auto` behavior.
+## Full-view comparison
 
-### Pass 2
+- The desktop portfolio retains the approved navy-and-lime hierarchy, typography, technical pipeline, and project-card system.
+- The 390 × 844 mobile capture in `.codex-qa/smartstock-mobile-viewport.png` shows the three SMARTSTOCK screens stacked at their natural aspect ratios without horizontal overflow or clipped content.
 
-- Navigation, headline hierarchy, navy/lime palette, technical pipeline, and featured-work strip preserve the reference composition.
-- The implementation intentionally adds a recruiter-facing professional summary, a second inquiry action, and an explicit “illustrative, not measured results” caption. These additions shift the role ribbon below the first desktop viewport but preserve the approved hierarchy and avoid unsupported performance claims.
-- The generated pipeline illustration matches the subject and visual language of the reference without fake metrics or live-status labels.
-- Tablet and mobile layouts have no horizontal overflow, clipped controls, or overlapping sections. The navigation collapses to a labelled button with practical touch targets.
+## Focused region comparison
+
+- The combined comparison confirms the dashboard, CCTV monitoring, and inventory screenshots are the supplied authentic assets, preserve their full frames, and remain sharp enough for the card dimensions.
+- Desktop uses the dashboard as the primary visual with two supporting views. Mobile switches to a single-column stack for readability.
+- Small navy-and-lime captions identify each interface without altering the source images.
+
+## Fidelity surfaces
+
+- **Fonts and typography:** Existing Geist and Geist Mono hierarchy remains unchanged; captions use the established technical-label style.
+- **Spacing and layout rhythm:** The gallery fits the existing 300px desktop project-visual slot and becomes a natural-height stack on mobile.
+- **Colors and visual tokens:** Borders, captions, and background use the existing navy, lime, and soft-line tokens.
+- **Image quality and asset fidelity:** All three supplied PNGs are used directly with `object-fit: contain`; no image content is regenerated, stretched, or cropped.
+- **Copy and content:** Descriptive alternative text and short captions accurately identify analytics, CCTV monitoring, and inventory management views.
 
 ## Accessibility and behavior
 
-- Semantic navigation, headings, sections, and labelled controls are present.
-- Keyboard focus is visible; the mobile menu opens from a button and closes with Escape.
-- The active navigation state updates through section observation.
-- All project and portrait images loaded with descriptive alternative text.
-- Reduced-motion preferences disable non-essential animation and smooth scrolling.
-- Browser console inspection found no warnings or errors from the application.
+- All three screenshots have descriptive alternative text.
+- No horizontal overflow was detected at desktop or 390px mobile widths.
+- Browser console inspection found no application warnings or errors.
+- The gallery is static product evidence and introduces no inaccessible controls or interaction traps.
+
+## Comparison history
+
+- Portfolio pass 1 found a hero image aspect-ratio issue; responsive `height: auto` behavior resolved it.
+- Portfolio pass 2 passed with no unresolved P0, P1, or P2 findings.
+- SMARTSTOCK pass 1 passed: the supplied images remained uncropped, the desktop hierarchy was clear, and the mobile stack remained readable. No P0, P1, or P2 fix iteration was required.
+
+## Findings
+
+- No actionable P0, P1, or P2 findings.
+
+## Follow-up polish
+
+- P3: The two desktop supporting screenshots are intentionally smaller than the dashboard; users can rely on the mobile stack for a larger sequential view.
 
 ## Final result
 
-Passed. No unresolved P0, P1, or P2 findings remain.
+passed
