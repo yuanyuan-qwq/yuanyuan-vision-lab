@@ -182,9 +182,31 @@ function ProjectVisual({ visual }: { visual: (typeof projects)[number]["visual"]
     );
   }
 
+  if (visual === "dijkstra") {
+    return (
+      <a
+        className="project-image project-image-evidence"
+        href="/dijkstra-shortest-path.jpg"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Open the full-size Dijkstra shortest-path project evidence"
+      >
+        <figure>
+          <Image
+            src="/dijkstra-shortest-path.jpg"
+            alt="Dijkstra shortest-path project evidence showing a weighted data-centre network, matrix conversion, optimal route, and outlier analysis"
+            width={1920}
+            height={1080}
+            unoptimized
+          />
+          <figcaption>Shortest path analysis</figcaption>
+        </figure>
+      </a>
+    );
+  }
+
   const labels = {
     engine: ["SENSOR INPUT", "NEURAL NETWORK", "ENGINE CONDITION"],
-    dijkstra: ["SHORTEST PATH", "GRAPH", "MIN HEAP", "O(E log V)"],
     genetic: ["CCTV OPTIMIZATION", "POPULATION", "FITNESS", "EVOLUTION"],
   }[visual];
 

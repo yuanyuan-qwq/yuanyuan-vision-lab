@@ -116,6 +116,28 @@
 - Findings: no actionable P0, P1, or P2 findings.
 - Follow-up polish (P3): report text is intentionally compact inside the card; each page opens full-size for detailed reading.
 
+## Dijkstra project image QA
+
+- Source visual truth: `E:\Downloads\Project helper\18.jpg` (1920 x 1080), showing the weighted data-centre network, adjacency matrix, shortest-path output, highlighted route, and outlier analysis.
+- Browser-rendered implementation:
+  - Desktop full view: `.codex-qa/dijkstra-desktop.png` at a 1280 x 900 viewport (1265 x 889 captured CSS area, 1x density).
+  - Desktop focused view: `.codex-qa/dijkstra-focused.png` (577 x 300).
+  - Mobile full view: `.codex-qa/dijkstra-mobile.png` at a 390 x 844 viewport (390 x 844 capture, 1x density).
+  - Combined source/implementation comparison: `.codex-qa/dijkstra-comparison.png` (1600 x 560).
+- State and layout: the authentic 16:9 project board loaded inside the Dijkstra card at 577 x 300 CSS pixels on desktop and 362 x 230 CSS pixels on mobile.
+- Full-view comparison: the card stays aligned with the two-column desktop project grid and the single-column mobile flow, with no horizontal document overflow.
+- Focused comparison: the network graph, matrix, console output, highlighted optimal route, and outlier-analysis panels are all preserved without crop or distortion. The source-purple background blends with the contained image area.
+- Fonts and typography: source typography remains embedded and unmodified; the caption uses the existing Geist Mono technical-label treatment.
+- Spacing and layout rhythm: the image uses the established 300-pixel desktop and 230-pixel mobile project-visual heights, retaining consistent card proportions.
+- Colors and visual tokens: the authentic purple board is retained while the caption, focus treatment, and card border use the portfolio's navy-and-lime tokens.
+- Image quality and asset fidelity: the supplied JPEG is copied directly and rendered with `object-fit: contain`; no regeneration, filtering, stretching, or crop is applied.
+- Copy and content: the visible caption identifies shortest-path analysis, while descriptive alternative text names the network, matrix conversion, route, and outlier evidence.
+- Accessibility and behavior: the image has descriptive alternative text, the full-size link has an explicit accessible name and keyboard focus treatment, the image loaded successfully, and browser console inspection found no warnings or errors.
+- Primary interactions tested: the full-size evidence link is present and keyboard-addressable in the rendered DOM; responsive desktop and mobile states were inspected.
+- Comparison history: Dijkstra pass 1 passed with no actionable P0, P1, or P2 differences, so no fix iteration was required.
+- Findings: no actionable P0, P1, or P2 findings.
+- Follow-up polish (P3): small text inside the evidence board is compact at card size; the image opens full-size for detailed reading.
+
 ## Final result
 
 passed
